@@ -99,6 +99,16 @@
         <canvas id="hidden-cv-canvas"></canvas>
     </div>
 
+    <!-- Define callback before loading OpenCV -->
+    <script>
+        window.onOpenCvReady = function() {
+            window.cvIsReady = true;
+            if (window.handleCvReady) {
+                window.handleCvReady();
+            }
+        };
+    </script>
+    
     <!-- Load OpenCV.js asynchronously -->
     <script async src="https://docs.opencv.org/4.8.0/opencv.js" onload="onOpenCvReady();" type="text/javascript"></script>
     

@@ -33,13 +33,17 @@ const btnManualCrop = document.getElementById('btn-manual-crop');
 const opencvStatus = document.getElementById('opencv-status');
 
 // Global callback for OpenCV script
-window.onOpenCvReady = () => {
+window.handleCvReady = () => {
     processor.setReady();
     if (opencvStatus) {
         opencvStatus.innerText = "Готово к работе!";
     }
     console.log('OpenCV.js is ready');
 };
+
+if (window.cvIsReady) {
+    window.handleCvReady();
+}
 
 // --- Event Listeners ---
 dropZone.addEventListener('dragover', (e) => {
@@ -183,7 +187,7 @@ async function processReadyCanvas(sourceCanvas) {
 
     // Wait for OpenCV if it's not ready yet
     let waitCount = 0;
-    while (!processor.isReady() && waitCount < 50) {
+    while (!processor.isReady() && waitCount < 150) {
         await new Promise(r => setTimeout(r, 100));
         waitCount++;
     }
