@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подготовка удостоверения к печати</title>
+    <link rel="stylesheet" href="../../src/styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <a href="/" class="back-link">← На главную</a>
+            <h1>Подготовка удостоверения к печати</h1>
+            <p>Загрузите скриншот удостоверения (Kaspi, eGov). Программа автоматически выровняет его и подготовит к печати в реальном размере.</p>
+        </header>
+
+        <main>
+            <section id="upload-section" class="upload-section">
+                <div id="drop-zone" class="drop-zone">
+                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <p>Перетащите файл сюда или</p>
+                    <input type="file" id="file-input" accept="image/jpeg, image/png, image/webp, application/pdf" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">Выберите файл</button>
+                    <p class="formats">Поддерживаются форматы: PDF, JPG, PNG, WebP</p>
+                </div>
+            </section>
+
+            <section id="processing-section" class="processing-section hidden">
+                <div class="spinner"></div>
+                <p>Обработка изображения...</p>
+                <p id="opencv-status" class="status-msg">Загрузка модулей машинного зрения...</p>
+            </section>
+
+            <section id="result-section" class="result-section hidden">
+                <div class="alert alert-warning">
+                    <strong>Внимание:</strong> При печати выберите масштаб 100% / Actual Size и отключите "Подогнать под страницу".
+                </div>
+                
+                <div class="preview-layout">
+                    <div class="preview-col">
+                        <h3>Оригинал</h3>
+                        <div class="img-container">
+                            <canvas id="original-canvas"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-col">
+                        <h3>Результат обработки</h3>
+                        <p class="size-info">Размер удостоверения: 85,72 × 54,03 мм</p>
+                        
+                        <div class="cards-preview">
+                            <div class="card-wrapper" id="front-card-wrapper" style="display:none;">
+                                <h4>Лицевая сторона</h4>
+                                <canvas id="front-canvas"></canvas>
+                            </div>
+                            <div class="card-wrapper" id="back-card-wrapper" style="display:none;">
+                                <h4>Оборотная сторона</h4>
+                                <canvas id="back-canvas"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="actions">
+                            <button id="btn-manual-crop" class="btn btn-secondary">Ручная корректировка</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-actions">
+                    <button id="btn-download-pdf" class="btn btn-export">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Скачать PDF
+                    </button>
+                    <button id="btn-download-word" class="btn btn-export">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Скачать Word
+                    </button>
+                    <button id="btn-reset" class="btn btn-text">Загрузить другой файл</button>
+                </div>
+            </section>
+            
+            <section id="manual-crop-section" class="manual-crop-section hidden">
+                <h3>Ручная корректировка</h3>
+                <p>Перетащите 4 красные точки точно на углы вашего документа.</p>
+                <div class="crop-container" id="crop-container">
+                    <canvas id="crop-canvas"></canvas>
+                </div>
+                <div class="crop-actions">
+                    <button id="btn-apply-crop" class="btn btn-primary" disabled>Применить</button>
+                    <button id="btn-cancel-crop" class="btn btn-secondary">Отмена</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Hidden canvas for processing -->
+    <div style="display:none;">
+        <canvas id="hidden-cv-canvas"></canvas>
+    </div>
+
+    <!-- Load OpenCV.js asynchronously -->
+    <script async src="https://docs.opencv.org/4.8.0/opencv.js" onload="onOpenCvReady();" type="text/javascript"></script>
+    
+    <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "id-card-printer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@imgly/background-removal": "^1.7.0",
+    "docx": "^9.0.0",
+    "jspdf": "^2.5.1",
+    "pdfjs-dist": "^6.2.108",
+    "pptxgenjs": "^4.0.1"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
