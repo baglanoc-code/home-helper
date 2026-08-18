@@ -1,3 +1,13 @@
 node_modules/
 dist/
 .vite/
+.env
+.env.local
+
+# AI Agent folders
+.agents/
+.agent/
+agent/
+.claude/
+design-system/
+skills-lock.json
